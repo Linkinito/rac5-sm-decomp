@@ -1,16 +1,15 @@
 /*
- * USA boot SCUS_976.15, func_01EBB4D8. Reconstructed from the retail
- * program.
- * Measured on 2 December 2026 with sdk991111sq, -O2 -G0, pinned GNU as and
- * SN ld.
- * Linked 108/108 bytes. 10 differing words, first at +0x20.
+ * USA boot SCUS_976.15, func_01EBB4D8 at 0x01EBB4D8, 108 bytes.
  * On a pause request, publishes the thread ID, sleeps, clears the pause flag
  * and sets the ID to -1. It then consumes the interruption flag and returns
  * 0 or 1.
- * Recover the original observation and scheduling rules for sOpControls
- * across SleepThread. Identify an asynchronous writer before introducing any
- * volatile access.
- * This attempt remains outside accepted boot C.
+ * Measured 12 December 2026 (sdk991111sq, -O2 -G0, GNU assembler): all 108
+ * bytes are exact with sOpControls declared volatile, 17 of 27 words without.
+ * Retained, not proposed. The request flags are only ever cleared by the boot
+ * program, so a nonzero value needs another writer, and the structure is in
+ * the export table. But none of the USA level or FRONTEND modules names it,
+ * so that writer has not been identified.
+ * Reopen with evidence of the writer, or a maintainer ruling on the access.
  */
 typedef struct {
     int interrupted;
@@ -18,7 +17,7 @@ typedef struct {
     int sleeping_thread;
 } OperationControls;
 
-extern OperationControls sOpControls;
+extern volatile OperationControls sOpControls;
 extern int GetThreadId(void);
 extern int SleepThread(void);
 

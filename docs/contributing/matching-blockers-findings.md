@@ -6772,7 +6772,7 @@ Two of these bodies were retried on 12 December 2026:
   `LEVEL_01_1CEC70`, `LEVEL_01_0A7058`, `LEVEL_15_12FE08`,
   `LEVEL_06_02ED90`, `LEVEL_17_153070` or `LEVEL_17_11C7D8`.
 
-Twelve retained USA boot bodies became exact, or were found exact, on the same day. They stay in
+Fifteen retained USA boot bodies became exact, or were found exact, on the same day. They stay in
 `nonmatching/boot/` as local witnesses until the pinned boot gate and the
 [promotion review](../gates/boot-promotion.md):
 
@@ -6835,3 +6835,18 @@ Twelve retained USA boot bodies became exact, or were found exact, on the same d
   local for the turn, added after the branch, restores the order of the
   hoisted constants. The argument copy and the counter step before the
   `cosf` call remain swapped.
+- [`func_01EBB4D8`](../../nonmatching/boot/func_01EBB4D8.c) (108 bytes) is
+  byte-exact on `sdk991111sq` only with a `volatile` `sOpControls`. The boot
+  program never sets the two request flags and no USA module names the
+  structure, so the other writer that would justify the qualifier is not
+  identified. Retained, not proposed for promotion.
+- [`SpiralSphere_Start`](../../nonmatching/boot/SpiralSphere_Start__FP12Spiral_GroupPC4VEC3T1UifT1i.c)
+  (364 bytes) is exact on `gnu-ee-trial-divpad` with `ps2eeas`. Neither
+  change is enough alone: the compiler supplies the division padding and the
+  assembler omits the hazard padding before a label. Try this pair whenever
+  a floating-point body differs only in padding.
+- [`func_01ECAC90`](../../nonmatching/boot/func_01ECAC90.c) and its twin
+  [`func_01ECC060`](../../nonmatching/boot/func_01ECC060.c) (264 bytes each)
+  are exact on `sdk991111sq` with `-fno-gcse`.
+- `ps2eeas` was then tried on every retained boot attempt with five compiler
+  profiles and five options. It found no other new exact body.
