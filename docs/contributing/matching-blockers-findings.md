@@ -68,6 +68,24 @@ All 23 accepted BOOT sources using `gnu-ee-trial` at `78d5e694b` retain
 their object hashes in a paired local rebuild. Seek independent positive
 examples of each dependency before qualifying a compiler profile.
 
+**Counterexample on the retained BOOT sources.** A paired comparison on
+the 284 top-level C files in `nonmatching/boot` at
+[4f3fb0bde](https://github.com/Linkinito/rac5-sm-decomp/commit/4f3fb0bde)
+used `-O2 -G0` throughout and repeated 69 sources with a previously
+measured option set. Of 353 comparisons, 344 produced identical assembly
+and nine changed, across six sources including `BLOOM_Upsample`.
+The 336-byte [palette update](../../nonmatching/boot/TEXMGR_SetColorIndexWithColorTo__FP13SceGimPictureUiUiP29tTEXMGR_ALPHA_COLOR_TOLERANCE.c)
+at `0x01E7C6D0` links exactly on the ordinary trial compiler. The argument
+reuse change alone or together with the counter change introduces two
+differing words starting at +0x24 in an isolated SN link.
+
+The other four changed sources are `RENDEREFFECT_Bloom`,
+`RENDEREFFECT_HDR`, `func_01ED8F68` and `scePadPortOpen`. None improves
+its count of equal word positions at the default flags. In particular,
+the two render passes already have differences before their decrement.
+Revisit their loop setup and call dependencies separately. Preserve the
+ordinary compiler for the palette update.
+
 ## USA BOOT square-root padding ([09](#blocker-09), 12 December 2026)
 
 To reproduce the diagnostic compiler from the public GNU EE sources, run

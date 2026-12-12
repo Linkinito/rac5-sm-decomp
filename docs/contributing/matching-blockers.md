@@ -109,6 +109,12 @@ example is now accepted after correcting the getter call and adopting a
 returning-branch guard. See the [getter review](matching-blockers-findings.md#context-assisted-structural-search-27-november-2026)
 and [call scheduling measurements](matching-blockers-findings.md#blocker-02).
 
+**Argument reuse and decrements.** Two experimental scheduling changes
+reproduce the retained USA BOOT `BLOOM_Upsample` in a complete ELF replay.
+The argument reuse change breaks an exact palette update. Keep the
+ordinary profile and look for independent evidence distinguishing the
+two call sites. See the [paired controls](matching-blockers-findings.md#usa-boot-scheduling-around-calls-02-12-december-2026).
+
 **Nested loops.** Counting previously inserted padding in the post-delay-slot
 pass reproduces the 216-byte `SIG_CalcCaseInsensitiveSignature` witness.
 All 764 accepted default-route BOOT sources emit identical assembly between
