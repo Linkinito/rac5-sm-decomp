@@ -6830,3 +6830,8 @@ Twelve retained USA boot bodies became exact, or were found exact, on the same d
   or `r5900-mfc1`. Each loop declares its own counter and jitter values;
   shared across the two loops they swap registers. Try this scoping first
   when sibling loops differ only in register allocation.
+- [`GenerateNewPube`](../../nonmatching/boot/GenerateNewPube__FP4PUBEUiUif.c)
+  goes from 169 to 171 of 173 words on `gnu-ee-trial` with `ps2eeas`. One
+  local for the turn, added after the branch, restores the order of the
+  hoisted constants. The argument copy and the counter step before the
+  `cosf` call remain swapped.
