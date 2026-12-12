@@ -98,6 +98,11 @@ lists how to find them.
 See the [near-miss shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026)
 and [measurements](matching-blockers-findings.md#blocker-01).
 
+**Unsigned selection.** The retained USA BOOT `init_mix_info` links
+exactly in a complete replay with experimental comparison lowering and
+local allocation. The comparison change alone swaps the temporaries.
+See the [selection controls](matching-blockers-findings.md#usa-boot-unsigned-selection-01-12-december-2026).
+
 ### Blocker 02
 
 **Partial — call scheduling and delay slots.** Correct argument recovery has

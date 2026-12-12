@@ -38,6 +38,32 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA BOOT unsigned selection ([01](#blocker-01), 12 December 2026)
+
+The retained [`init_mix_info`](../../nonmatching/boot/init_mix_info.c) at
+`0x01EBACE0` selects the sample size from the channel count. On the rebuilt
+`gnu-ee-trial` compiler with `-O2 -G0 -mno-check-zero-division`, GNU
+`as` and an isolated SN link, two of 66 words differ from +0x18.
+The compiler expands the first selection as an unsigned greater-than
+comparison against one. Changing the less-than-or-equal expansion leaves
+both differences in place.
+
+An experimental GCC build expresses unsigned greater-than as the inverse
+of a less-than comparison with the successor when the bound is between
+0 and 32766 inclusive. This recovers the comparison but swaps the two
+temporaries, giving three differing words from +0x06. The comparison
+result and a constant loaded immediately before the conditional move
+each have two references and die together. Giving the comparison result
+priority over that constant in local allocation reproduces all 264 bytes
+with the C source unchanged.
+
+The combined experiment preserves all 23 accepted USA BOOT object hashes
+on the ordinary trial route. The linked symbol has the expected address
+and size alongside the three square-root witnesses in a complete replay.
+The load image and all 856,120 ELF bytes match. This remains a private
+compiler experiment. Check other unsigned bounds and competing live
+ranges independently before proposing a profile.
+
 ## USA BOOT scheduling around calls ([02](#blocker-02), 12 December 2026)
 
 The retained [`BLOOM_Upsample`](../../nonmatching/boot/BLOOM_Upsample__FP12RenderTargetT0Ui.c)
