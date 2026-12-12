@@ -6817,3 +6817,11 @@ Eleven retained USA boot bodies became exact, or were found exact, on the same d
   `sdk991111`, and
   [`higIoOpenInternal`](../../nonmatching/boot/higIoOpenInternal__FPCciUib.c)
   (180) on the default route.
+- [`func_01E66D50`](../../nonmatching/boot/func_01E66D50.c) (548 bytes) is
+  byte-exact on the default route only when `g_FadeLevel` is read as an
+  array element; as a scalar it is 128 of 137 words. Accepted
+  `func_01E66B28` declares that address as a scalar `int`, so the form is
+  retained and not proposed for promotion.
+- [`func_1E8FD40`](../../nonmatching/boot/func_1E8FD40.c) goes from 22 to 28
+  of 30 words with the list links in their retail order. No gain for
+  `func_01EBEC30` (12 of 13) or `func_01ED2220` (12 of 14).
