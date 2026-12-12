@@ -6772,7 +6772,7 @@ Two of these bodies were retried on 12 December 2026:
   `LEVEL_01_1CEC70`, `LEVEL_01_0A7058`, `LEVEL_15_12FE08`,
   `LEVEL_06_02ED90`, `LEVEL_17_153070` or `LEVEL_17_11C7D8`.
 
-Three retained USA boot bodies became exact on the same day. They stay in
+Eleven retained USA boot bodies became exact, or were found exact, on the same day. They stay in
 `nonmatching/boot/` as local witnesses until the pinned boot gate and the
 [promotion review](../gates/boot-promotion.md):
 
@@ -6792,3 +6792,28 @@ Three retained USA boot bodies became exact on the same day. They stay in
   type for the alpha-test parameters or with inline wrappers, nor for
   `MCPTRANS_UpdateStarStreaks` (63 of 67) with 432 orders and spellings of
   the position copy and its two comparisons.
+- [`MCP_LoadLevelModule`](../../nonmatching/boot/MCP_LoadLevelModule__Fi.c)
+  (156 bytes), default route: one combined failure test instead of an early
+  return and a returned comparison.
+- [`rac5_setup_projection_1E89630`](../../nonmatching/boot/rac5_setup_projection_1E89630.c)
+  (168 bytes), `gnu-ee-trial-divpad`: the attempt swapped the last two call
+  arguments.
+- [`init_mix_info`](../../nonmatching/boot/init_mix_info.c) goes from 55 to
+  64 of 66 words with `-mno-check-zero-division`, once the even fraction is
+  computed before the flags and the sample size is shifted.
+- Unchanged: `BinkAudioDecompress` (69 of 80) over 2,160 declaration,
+  assignment and statement orders of the overlap loop; the body at
+  01E92FC0 (187 of 198) over 22 forms of the radian conversion, which load
+  180 before pi; the pad setup at 01EA38A8 (56 of 61) over 144 orders.
+- A replay of every retained boot source with each accepted compiler and
+  per-file option found six more exact bodies. Only an option was missing
+  for [`DRAW_PostInit`](../../nonmatching/boot/DRAW_PostInit__Fv.c) (480
+  bytes, `-fno-builtin`) and
+  [`func_01EB9E70`](../../nonmatching/boot/func_01EB9E70.c) (232 bytes,
+  `-fexceptions`). Four had no recorded result:
+  [`__frame_state_for`](../../nonmatching/boot/__frame_state_for.c) (472),
+  [`sceMcSync`](../../nonmatching/boot/sceMcSync.c) (196) and
+  [`scePadGetState`](../../nonmatching/boot/scePadGetState.c) (120) with
+  `sdk991111`, and
+  [`higIoOpenInternal`](../../nonmatching/boot/higIoOpenInternal__FPCciUib.c)
+  (180) on the default route.
