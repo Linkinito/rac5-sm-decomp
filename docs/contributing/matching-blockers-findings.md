@@ -6772,7 +6772,7 @@ Two of these bodies were retried on 12 December 2026:
   `LEVEL_01_1CEC70`, `LEVEL_01_0A7058`, `LEVEL_15_12FE08`,
   `LEVEL_06_02ED90`, `LEVEL_17_153070` or `LEVEL_17_11C7D8`.
 
-Eleven retained USA boot bodies became exact, or were found exact, on the same day. They stay in
+Twelve retained USA boot bodies became exact, or were found exact, on the same day. They stay in
 `nonmatching/boot/` as local witnesses until the pinned boot gate and the
 [promotion review](../gates/boot-promotion.md):
 
@@ -6825,3 +6825,8 @@ Eleven retained USA boot bodies became exact, or were found exact, on the same d
 - [`func_1E8FD40`](../../nonmatching/boot/func_1E8FD40.c) goes from 22 to 28
   of 30 words with the list links in their retail order. No gain for
   `func_01EBEC30` (12 of 13) or `func_01ED2220` (12 of 14).
+- [`JigglePube`](../../nonmatching/boot/JigglePube__FP4PUBE.c) (636 bytes)
+  is exact on `gnu-ee-trial` with `-mno-check-zero-division` and `ps2eeas`
+  or `r5900-mfc1`. Each loop declares its own counter and jitter values;
+  shared across the two loops they swap registers. Try this scoping first
+  when sibling loops differ only in register allocation.
