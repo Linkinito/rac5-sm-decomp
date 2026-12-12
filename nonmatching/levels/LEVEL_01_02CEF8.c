@@ -5,7 +5,10 @@
  * above the stores of the first matrix word and the angle update; retail
  * keeps it after them. Floating-point registers and store order match with
  * the accepted 16-float copy helper of LEVEL_01_01A398.
- * Reopen with a row access that GCC cannot move above those stores.
+ * Retried 12 December 2026: nine changes to the row, angle and menu accesses
+ * and to the statement order, and -fexceptions, give at most 130 words.
+ * Reopen with the first scheduling pass dumps, to show why GCC moves the
+ * row load above those stores.
  */
 typedef struct {
     float m[16];

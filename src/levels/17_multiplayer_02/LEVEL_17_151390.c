@@ -1,15 +1,4 @@
-/* USA LEVEL_17:151390, 412-byte candidate; measured 11 December 2026.
- * Profile gnu-ee-trial, assembler ps2eeas; options: default. Compiled 408
- * bytes, 81 of 103 words (67 with the gnu-ee-trial assembler); first
- * difference +0xB8. No matching credit.
- * Remaining issue: block layout of the not-found return. Retail keeps the
- * return-zero block between the branch over it and the final check; GCC
- * moves it next to the epilogue so the found path falls into the check.
- * Early return, else-first ordering, a guarded do/while, a goto loop, one
- * result variable, an inline search helper, -fno-expensive-optimizations,
- * -fno-gcse and -fno-cse-follow-jumps leave it unchanged.
- * Reopen with a source structure whose exit block GCC does not relocate.
- */
+/* LEVEL_17:0x151390 -- looks up the keyed record in the global table, copies its entries into the object's slot array with random timers, and arms the global pointer */
 typedef struct Entry {
     char pad0[0x62];
     unsigned char extra;
@@ -45,7 +34,7 @@ typedef struct Obj {
 } Obj;
 
 extern Table *D_001A7EA0;
-extern Obj *D_001B11D4;
+extern unsigned int D_001B11D4;
 extern void *memset(void *, int, unsigned int);
 extern int rand(void);
 extern unsigned int func_112590(void);
@@ -90,6 +79,6 @@ int func_151390(Obj *o)
     }
     if (func_112590() != 0)
         return -1;
-    D_001B11D4 = o;
+    D_001B11D4 = (unsigned int)o;
     return 1;
 }

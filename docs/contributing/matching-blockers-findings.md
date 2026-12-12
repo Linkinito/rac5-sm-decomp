@@ -6696,9 +6696,10 @@ measured the same day:
   pinned, 59 on `gnu-ee-trial-divpad`. The same source is exact on the
   unaccepted load-feed and load-writeback padding trials, a regression
   witness for qualifying such a rule.
-- [`LEVEL_17.REL:0x151390`](../../nonmatching/levels/LEVEL_17_151390.c),
-  412 bytes, 81 of 103 words with the `ps2eeas` assembler: GCC moves the
-  not-found return block next to the epilogue.
+- [`LEVEL_17.REL:0x151390`](../../src/levels/17_multiplayer_02/LEVEL_17_151390.c),
+  412 bytes, was 81 of 103 words with the `ps2eeas` assembler: GCC moves the
+  not-found return block next to the epilogue. Resolved on 12 December 2026,
+  see below.
 - [`LEVEL_06.REL:0x02ED90`](../../nonmatching/levels/LEVEL_06_02ED90.c),
   420 bytes, 41 of 105 words: retail keeps loads through the actor pointer
   after stores to stack vectors. Only `ps2eeas` expands the 32-bit mask as
@@ -6752,3 +6753,21 @@ modules exact. The level
 copies of `FRONTEND_021D18` are blocked earlier, at two callees
 (`func_008AC0` and `func_0214B8`) whose accepted level sources have other
 control signatures than the FRONTEND ones.
+
+Two of these bodies were retried on 12 December 2026:
+
+- `LEVEL_17_151390` is exact with `-fexceptions` on `gnu-ee-trial` and
+  `ps2eeas`, with the same statements as the former attempt. The block move
+  came from `cygnus_merge_blocks` in `flow.c`, which returns at once when
+  exceptions are on; no source ordering reached it. The flag is the one
+  [already measured](../gates/level-c-witness.md) for this pass. Test it
+  first when the remaining difference is a moved return or exit block.
+- `LEVEL_01_02CEF8` stays at 130 of 141 words. Nine single changes do not
+  improve it: the angle as a one-element array (130) or through a local
+  pointer (130), the rows as a two-dimensional array (130), the menu through
+  a local pointer (130), the angle update between the `m[12]` and `m[13]`
+  stores (117) or after `m[14]` (15), the matrix copy after the first call
+  (40), a local set pointer (31), and `m[14]` stored first (55).
+- `-fexceptions` alone does not resolve `LEVEL_01_02CEF8` (130 of 141),
+  `LEVEL_01_1CEC70`, `LEVEL_01_0A7058`, `LEVEL_15_12FE08`,
+  `LEVEL_06_02ED90`, `LEVEL_17_153070` or `LEVEL_17_11C7D8`.
