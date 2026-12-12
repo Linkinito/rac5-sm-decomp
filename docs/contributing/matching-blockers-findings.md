@@ -6771,3 +6771,24 @@ Two of these bodies were retried on 12 December 2026:
 - `-fexceptions` alone does not resolve `LEVEL_01_02CEF8` (130 of 141),
   `LEVEL_01_1CEC70`, `LEVEL_01_0A7058`, `LEVEL_15_12FE08`,
   `LEVEL_06_02ED90`, `LEVEL_17_153070` or `LEVEL_17_11C7D8`.
+
+Three retained USA boot bodies became exact on the same day. They stay in
+`nonmatching/boot/` as local witnesses until the pinned boot gate and the
+[promotion review](../gates/boot-promotion.md):
+
+- [`MCPTRANS_SHRINK_Render`](../../nonmatching/boot/MCPTRANS_SHRINK_Render__Fv.c)
+  (1336 bytes) and
+  [`MCPTRANS_DREAM_Render`](../../nonmatching/boot/MCPTRANS_DREAM_Render__Fv.c)
+  (1332 bytes), `gnu-ee-trial`: four stores were rotated. Writing the whole
+  direction matrix, one light at a time, before the whole colour matrix
+  gives the retail order. 15,000 one- and two-line moves of the interleaved
+  form stop two words short.
+- [`radcos_no_clamp`](../../nonmatching/boot/radcos_no_clamp.c) (1012
+  bytes), default route: the former attempt passed the wrong argument to the
+  sine between pi/2 and 3pi/4. It is `angle - pi/2`; the value it used is
+  only computed in an annulled branch delay slot. One variable per sine
+  power settles the last two operand orders.
+- No change for `BLOOM_Downsample` (158 of 161 words) with every integer
+  type for the alpha-test parameters or with inline wrappers, nor for
+  `MCPTRANS_UpdateStarStreaks` (63 of 67) with 432 orders and spellings of
+  the position copy and its two comparisons.
