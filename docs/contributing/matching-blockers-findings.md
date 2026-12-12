@@ -38,6 +38,59 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA BOOT scheduling around calls ([02](#blocker-02), 12 December 2026)
+
+The retained [`BLOOM_Upsample`](../../nonmatching/boot/BLOOM_Upsample__FP12RenderTargetT0Ui.c)
+at `0x01E7D960` has the same 111 words with the same multiplicities after
+the SN link on `gnu-ee-trial`, GNU `as` and `-O2 -G0 -mno-check-zero-division`.
+Two moves account for 41 unequal positions. The initial argument clear
+appears at +0x2C instead of +0x30 and the column decrement at +0x54
+instead of +0xEC. Two independent GCC scheduler experiments leave the C
+source unchanged.
+
+| Scheduling change | Differing words | First differing byte |
+|---|---:|---:|
+| Neither | 41 | +0x2C |
+| Keep in-place decrements after the preceding call before reload | 2 | +0x2C |
+| Raise the minimum scheduling cost of clearing a saved argument to two after reload | 39 | +0x54 |
+| Both | 0 | Exact |
+
+The first experiment extends the last-call dependency in `sched_analyze_1`
+to a pseudo-register updated by adding a negative constant to itself.
+The second changes the ready time in `schedule_insn` for an anti-dependency
+from saving an argument in a callee-saved register to clearing that argument.
+This models scheduling order only. The retail hardware latency is unknown.
+
+With both changes the linked symbol covers 444 bytes. Four zero alignment
+bytes follow. A complete USA BOOT replay with the three square-root
+witnesses below reproduces the load image and all 856,120 ELF bytes.
+All 23 accepted BOOT sources using `gnu-ee-trial` at `78d5e694b` retain
+their object hashes in a paired local rebuild. Seek independent positive
+examples of each dependency before qualifying a compiler profile.
+
+## USA BOOT square-root padding ([09](#blocker-09), 12 December 2026)
+
+To reproduce the diagnostic compiler from the public GNU EE sources, run
+`bash tools/compiler/build_gnu_ee.sh build/toolchain gnu-ee-trial-divpad-sqrt-only`.
+The [patch](../../tools/compiler/patches/0057-rac5-divpad-sqrt-only.patch)
+keeps the divpad delay-slot constraints and restricts the two-word padding
+pass to single-precision square roots. The build requires an explicit
+selector and reports its compiler hash. Gate profiles remain unchanged.
+
+On the USA sources at `78d5e694b`, the retained
+[`CAMERA_SetFovX`](../../nonmatching/boot/CAMERA_SetFovX__Ff.c) (280 bytes)
+and [`VEC_AngleBetweenVectors`](../../nonmatching/boot/VEC_AngleBetweenVectors__FPC4VEC3T0b.c)
+(316 bytes) link exactly with `-O2 -G0`, GNU `as` and the SN linker.
+With the accepted `MCPTRANS_Fade_Init` control (436 bytes), all three
+compiled symbols have the expected addresses and sizes in the linked BOOT.
+The load image and all 856,120 bytes of the repacked ELF match.
+
+The same compiler emits 132 bytes for `DISPLAY_CalcFovX` against a 140-byte
+body. Recompiling the nine accepted BOOT sources on `gnu-ee-trial-divpad`
+with their recorded flags changes seven objects. Only `func_01EBA0E0` and
+`radfsqrt` keep identical objects. Preserve the existing compiler for those
+accepted sources and qualify the two retained witnesses separately.
+
 ## USA BOOT and REL blocker audit (10 December 2026)
 
 The measurements use USA v1.00 (`SCUS_976.15`), with the retail input
